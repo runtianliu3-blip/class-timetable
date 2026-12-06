@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fbf6fa">
   <meta name="description" content="高鑫玥的手机个人课表，按日期查看课程、节次和教室。">
+  <meta name="student-sync" content="https://gaoxy-schedule.flutedsparrow1.chatgpt.site">
   <title>高鑫玥课表</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23884567'/%3E%3Cpath d='M8 13h16M11 7v5m10-5v5M9 9h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2Z' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
   <style>
@@ -276,8 +277,10 @@ i svg { width: 18px; height: 18px; }
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
-.topbar-inner, .brand { display: flex; align-items: center; }
+.topbar-inner, .brand, .topbar-actions { display: flex; align-items: center; }
 .topbar-inner { min-height: 60px; justify-content: space-between; gap: 12px; }
+.topbar-actions { gap: 6px; }
+[hidden] { display: none !important; }
 .brand { gap: 9px; font-size: 1.2rem; font-weight: 760; }
 .brand i {
   display: grid;
@@ -348,7 +351,7 @@ i svg { width: 18px; height: 18px; }
 .week-nav { gap: 4px; }
 @media (hover:hover) {
   .button:hover:not(:disabled), .view-switch button[aria-pressed="false"]:hover { background: var(--accent-soft); color: var(--accent-hover); }
-  .course-card:hover { border-color: var(--accent); }
+  button.course-card:hover { border-color: var(--accent); }
 }
 
 .schedule {
@@ -440,11 +443,8 @@ i svg { width: 18px; height: 18px; }
   text-align: center;
 }
 .empty svg { width: 23px; height: 23px; color: var(--accent); }
-.upcoming-date { display: flex; align-items: center; justify-content: space-between; min-height: 42px; color: var(--accent-hover); }
-.footnote { display: flex; align-items: flex-start; gap: 7px; margin: 13px 2px 0; color: var(--muted); font-size: .79rem; }
-.footnote p { margin: 0; }
-.footnote i { margin-block-start: 2px; }
-.footnote svg { width: 15px; height: 15px; }
+.sync-status { margin: 0; padding: 0 13px 12px; color: var(--muted); font-size: .82rem; }
+.sync-retry { justify-self: center; }
 
 #course-editor {
   width: min(calc(100% - 28px), 420px);
@@ -458,7 +458,6 @@ i svg { width: 18px; height: 18px; }
   box-shadow: 0 16px 60px #30152736;
 }
 #course-editor::backdrop { background: #2b173b61; }
-#course-editor [hidden] { display: none !important; }
 .editor-form { padding: 18px; }
 .editor-header, .editor-actions { display: flex; justify-content: space-between; align-items: center; gap: 9px; }
 .editor-header h2 { margin: 0; font-size: 1.35rem; }
@@ -496,6 +495,281 @@ i svg { width: 18px; height: 18px; }
   .course-card { grid-template-columns: 77px minmax(0, 1fr) 13px; gap: 6px; }
   .view-switch button { padding-inline: 8px; }
 }
+
+.hero {
+  background: linear-gradient(118deg, #fbe9f1, #f1e8f9 85%);
+  box-shadow: 0 12px 25px -24px #70305e88;
+}
+.hero::after { opacity: .9; }
+.hero > div:first-child { position: relative; z-index: 2; }
+.blossom-cluster {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 0 auto;
+  width: 45%;
+  pointer-events: none;
+}
+.peach-bloom {
+  --flower-light: #fff2f5;
+  --flower-mid: #fbc8da;
+  --flower-deep: #d878a4;
+  position: absolute;
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  transform: rotate(var(--tilt));
+  filter: drop-shadow(0 2px 3px #88385827);
+  background:
+    radial-gradient(circle at 50% 50%, #eaa278 0 5%, #f9c4c8 6% 9%, transparent 11%),
+    radial-gradient(ellipse 20% 26% at 50% 26%, var(--flower-light) 10%, var(--flower-mid) 54%, var(--flower-deep) 91%, transparent 100%),
+    radial-gradient(ellipse 22% 20% at 74% 43%, var(--flower-light) 11%, var(--flower-mid) 55%, var(--flower-deep) 91%, transparent 100%),
+    radial-gradient(ellipse 21% 26% at 64% 69%, var(--flower-light) 11%, var(--flower-mid) 54%, var(--flower-deep) 91%, transparent 100%),
+    radial-gradient(ellipse 21% 26% at 36% 69%, var(--flower-light) 11%, var(--flower-mid) 54%, var(--flower-deep) 91%, transparent 100%),
+    radial-gradient(ellipse 22% 20% at 26% 43%, var(--flower-light) 11%, var(--flower-mid) 55%, var(--flower-deep) 91%, transparent 100%);
+}
+.peach-bloom--one { --size: 31px; --tilt: -14deg; top: 11%; right: 12%; }
+.peach-bloom--two { --size: 21px; --tilt: 29deg; top: 27%; right: 4%; opacity: .77; }
+.peach-bloom--three { --size: 17px; --tilt: 10deg; right: 39%; bottom: 13%; opacity: .81; }
+.peach-petal {
+  position: absolute;
+  display: block;
+  width: 9px;
+  height: 6px;
+  border-radius: 68% 42% 62% 41%;
+  background: radial-gradient(ellipse at 30% 25%, #fff1f6 4%, #e98cb5 81%);
+}
+.peach-petal--one { top: 15%; right: 34%; transform: rotate(32deg); }
+.peach-petal--two { bottom: 18%; right: 13%; transform: rotate(-22deg); }
+@media (max-width: 560px) {
+  .peach-bloom--one { --size: 26px; right: 11%; }
+  .peach-bloom--two { --size: 17px; }
+  .peach-bloom--three { --size: 14px; right: 37%; }
+}
+
+.weather-card {
+  margin-top: 12px;
+  padding: 13px 15px 12px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: linear-gradient(115deg, #fffafa, #fff 62%);
+}
+.weather-card:empty { display: none; }
+.weather-heading, .weather-summary, .weather-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.weather-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.02rem;
+  font-weight: 740;
+  letter-spacing: -.01em;
+}
+.weather-city-trigger, .weather-retry {
+  min-height: 44px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-size: .85rem;
+  font-weight: 660;
+}
+.weather-city-trigger { max-inline-size: 64%; overflow-wrap: anywhere; }
+.weather-status { margin: 5px 0; color: var(--muted); font-size: .83rem; }
+.weather-content { display: grid; gap: 9px; }
+.weather-summary { justify-content: flex-start; gap: 10px; }
+.weather-temp { color: var(--ink); font-size: 1.72rem; font-weight: 740; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.weather-condition { color: var(--muted); font-size: .85rem; }
+.weather-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0; }
+.weather-metrics > div { padding: 7px 9px; border-radius: 8px; background: var(--band); }
+.weather-metrics dt { color: var(--muted); font-size: .76rem; }
+.weather-metrics dd { margin: 1px 0 0; color: var(--ink); font-size: .91rem; font-weight: 680; }
+.weather-footer { align-items: baseline; flex-wrap: wrap; margin-top: 6px; color: var(--muted); font-size: .71rem; }
+.weather-source { color: var(--muted); text-underline-offset: 2px; }
+.weather-search { display: grid; gap: 6px; margin-top: 10px; }
+.weather-search label { font-size: .89rem; font-weight: 650; }
+.weather-search-actions { display: flex; align-items: stretch; gap: 6px; }
+.weather-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+}
+.weather-search button, .weather-results button {
+  min-height: 44px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-size: .88rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.weather-search-status { margin: 8px 0 0; color: var(--muted); font-size: .82rem; }
+.weather-results { display: grid; gap: 5px; margin: 8px 0 0; padding: 0; list-style: none; }
+.weather-results button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 8px;
+  width: 100%;
+  background: var(--band);
+  color: var(--ink);
+  text-align: left;
+  white-space: normal;
+}
+.weather-results button span { color: var(--muted); font-size: .8rem; font-weight: 500; overflow-wrap: anywhere; }
+.quote-card {
+  --quote-rose: #f9e3ed;
+  --quote-lilac: #efe7fa;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  inline-size: min(100%, 43rem);
+  margin: clamp(22px, 3vw, 38px) auto 0;
+  padding: clamp(19px, 3vw, 32px) clamp(15px, 4.5vw, 46px) 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 0 0, var(--quote-rose), transparent 62%),
+    radial-gradient(ellipse at 100% 100%, var(--quote-lilac), transparent 60%),
+    var(--surface);
+  box-shadow: 0 18px 36px -30px #582d6970;
+  text-align: center;
+}
+
+:root[data-theme="dark"] .quote-card {
+  --quote-rose: #3c283e;
+  --quote-lilac: #312442;
+  box-shadow: none;
+}
+
+.quote-mark {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: -10px;
+  inset-inline-start: clamp(9px, 3vw, 25px);
+  color: var(--accent);
+  font-family: Georgia, serif;
+  font-size: clamp(5rem, 9.5vw, 8rem);
+  line-height: 1;
+  opacity: .16;
+  pointer-events: none;
+  user-select: none;
+}
+
+.quote-header {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+
+.quote-header::before,
+.quote-header::after {
+  inline-size: .85rem;
+  block-size: 1px;
+  background: currentColor;
+  color: var(--accent);
+  opacity: .45;
+  content: '';
+}
+
+.quote-header h2 {
+  margin: 0;
+  color: var(--accent-hover);
+  font-size: .85rem;
+  font-weight: 650;
+  letter-spacing: .12em;
+}
+
+.quote-body {
+  display: grid;
+  place-items: center;
+  min-block-size: 2.9rem;
+  inline-size: 100%;
+  margin-block: .55rem .2rem;
+}
+
+.quote-text,
+.quote-status { margin: 0; }
+
+.quote-text {
+  max-inline-size: 24em;
+  max-inline-size: 25ic;
+  color: var(--ink);
+  font-family: "Songti SC", STSong, "Noto Serif CJK SC", "Microsoft YaHei", serif;
+  font-size: clamp(1.18rem, 1.85vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.6;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.quote-status { color: var(--muted); }
+
+.quote-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-block-size: 44px;
+  padding: 4px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent-hover);
+  font-size: .88rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .quote-refresh:hover:not(:disabled) { background: var(--accent-soft); }
+}
+
+.quote-refresh:active:not(:disabled) { background: var(--accent-soft); }
+.quote-refresh:disabled { cursor: default; opacity: .55; }
+
+@media (max-width: 480px) {
+  .quote-card { border-radius: 21px; }
+  .quote-body { min-block-size: 3.7rem; }
+}
+
+.quote-card:empty { display: none; }
+.quote-card { margin-top: 12px; inline-size: 100%; padding-top: 18px; }
+.quote-text { font-size: clamp(1.12rem, 2.5vw, 1.38rem); }
+.hero-meteor {
+  position: absolute;
+  top: 16%;
+  right: 16%;
+  width: 62px;
+  height: 2px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #9c588e, #d18cbab5 30%, #fff0);
+  opacity: 0;
+  transform-origin: left center;
+  animation: hero-meteor 17s linear 1.1s infinite;
+}
+.hero-meteor--second { top: 12%; right: -2%; width: 40px; animation-duration: 23s; animation-delay: 8.5s; }
+@keyframes hero-meteor {
+  0% { transform: translate3d(23px, -13px, 0) rotate(-33deg) scaleX(.56); opacity: 0; }
+  1% { opacity: .88; }
+  4% { opacity: .53; }
+  6%, 100% { transform: translate3d(-65px, 45px, 0) rotate(-33deg) scaleX(1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-meteor { display: none; } }
 </style>
   <script>document.addEventListener('DOMContentLoaded', () => {
 window.STUDENT_SEED = {
@@ -883,11 +1157,516 @@ window.STUDENT_SEED = {
 
 ;
 (() => {
+  const config = document.querySelector('meta[name="student-sync"]')?.content.trim();
+  const subscribers = new Set();
+  const state = { status: 'loading', revision: null, courses: null, error: null };
+  let pendingRead = null;
+  let pendingSave = false;
+
+  function update(changes) {
+    if (Object.entries(changes).every(([key, value]) => state[key] === value)) return;
+    Object.assign(state, changes);
+    const snapshot = { ...state };
+    for (const subscriber of subscribers) subscriber(snapshot);
+  }
+
+  function subscribe(listener) {
+    subscribers.add(listener);
+    listener({ ...state });
+    return () => subscribers.delete(listener);
+  }
+
+  function syncError(message, status = 0) {
+    return Object.assign(new Error(message), { status });
+  }
+
+  function endpoint() {
+    if (!config) throw syncError('尚未配置云端课表。');
+    const url = new URL(config, window.location.href);
+    url.pathname = `${url.pathname.replace(/\/+$/u, '')}/api/courses`;
+    url.search = '';
+    url.hash = '';
+    return url;
+  }
+
+  async function request(options) {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch(endpoint(), {
+        cache: 'no-store', credentials: 'omit', signal: controller.signal, ...options,
+      });
+      const data = await response.json().catch(() => null);
+      return { response, data };
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
+
+  function useSnapshot(snapshot) {
+    if (!Number.isSafeInteger(snapshot?.revision) || snapshot.revision < 0 || !Array.isArray(snapshot.courses)) return false;
+    if (state.revision !== null && snapshot.revision < state.revision) return true;
+
+    const data = state.revision === snapshot.revision ? {} : {
+      revision: snapshot.revision, courses: snapshot.courses,
+    };
+    update({ status: 'ready', error: null, ...data });
+    return true;
+  }
+
+  async function read() {
+    const startedAtRevision = state.revision;
+    try {
+      const { response, data } = await request();
+      if (!response.ok || !useSnapshot(data)) throw syncError('暂时无法读取云端课表，请稍后重试。');
+    } catch (error) {
+      if (state.revision === startedAtRevision) {
+        update({ status: 'error', error: error.status === 0 ? error.message : '暂时无法连接云端课表，请检查网络。' });
+      }
+    }
+  }
+
+  function refresh() {
+    if (!pendingRead) pendingRead = read().finally(() => { pendingRead = null; });
+    return pendingRead;
+  }
+
+  async function save(courses, expectedRevision = state.revision) {
+    if (!Number.isSafeInteger(expectedRevision) || state.revision === null) throw syncError('云端课表还在加载，请稍后再试。');
+    if (state.revision !== expectedRevision) throw syncError('云端课表已更新，请重新打开课程再编辑。', 409);
+    if (pendingSave) throw syncError('正在保存，请稍候。');
+
+    pendingSave = true;
+    try {
+      const { response, data } = await request({
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ revision: expectedRevision, courses }),
+      });
+      if (response.status === 409) {
+        if (!useSnapshot(data)) await refresh();
+        throw syncError('云端课表已更新，请重新打开课程再编辑。', 409);
+      }
+      if (!response.ok || !useSnapshot(data)) {
+        const message = typeof data?.error === 'string' ? data.error : '保存失败，请稍后再试。';
+        throw syncError(message, response.status);
+      }
+      return data;
+    } catch (error) {
+      if (typeof error.status === 'number') throw error;
+      throw syncError('网络连接中断，保存结果暂时无法确认。');
+    } finally {
+      pendingSave = false;
+    }
+  }
+
+  function refreshWhenVisible() {
+    if (!document.hidden) void refresh();
+  }
+
+  window.StudentSync = { subscribe, refresh, save };
+  document.addEventListener('visibilitychange', refreshWhenVisible);
+  window.addEventListener('focus', refreshWhenVisible);
+  window.addEventListener('online', refreshWhenVisible);
+  window.setInterval(refreshWhenVisible, 5500);
+  refreshWhenVisible();
+})();
+
+;
+(function () {
+  'use strict';
+
+  const refreshMs = 15 * 60 * 1000;
+  const requestMs = 12000;
+  const searchUrl = 'https://geocoding-api.open-meteo.com/v1/search';
+  const forecastUrl = 'https://api.open-meteo.com/v1/forecast';
+
+  function node(tag, className, value) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (value !== undefined) element.textContent = value;
+    return element;
+  }
+
+  function button(className, text, action) {
+    const element = node('button', className, text);
+    element.type = 'button';
+    element.addEventListener('click', action);
+    return element;
+  }
+
+  function asCity(item) {
+    if (!item || typeof item.name !== 'string' || !item.name.trim()
+      || !Number.isInteger(item.id) || !Number.isFinite(item.latitude) || Math.abs(item.latitude) > 90
+      || !Number.isFinite(item.longitude) || Math.abs(item.longitude) > 180) return null;
+    const names = [item.admin1, item.country].filter((name) => typeof name === 'string' && name.trim() && name !== item.name);
+    return {
+      id: item.id, name: item.name,
+      latitude: item.latitude, longitude: item.longitude,
+      region: [...new Set(names)].join(' · '),
+    };
+  }
+
+  function localDay(now, zone) {
+    try {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit',
+      }).formatToParts(now);
+      const part = (type) => parts.find((item) => item.type === type).value;
+      return `${part('year')}-${part('month')}-${part('day')}`;
+    } catch { return null; }
+  }
+
+  function localTime(timestamp, zone) {
+    return new Intl.DateTimeFormat('zh-CN', { timeZone: zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(timestamp);
+  }
+
+  async function request(base, parameters, controller) {
+    const timer = setTimeout(() => controller.abort(), requestMs);
+    try {
+      const url = new URL(base);
+      url.search = new URLSearchParams(parameters);
+      const response = await fetch(url, { signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      if (data?.error) throw new Error('Open-Meteo API error');
+      return data;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function parseForecast(raw, selectedCity, fetchedAt) {
+    const day = raw.daily?.time?.[0];
+    if (typeof raw.timezone !== 'string' || typeof day !== 'string' || day !== localDay(fetchedAt, raw.timezone)) throw new Error('Forecast date unavailable');
+    const data = {
+      cityId: selectedCity.id, day, zone: raw.timezone, fetchedAt,
+      temp: raw.current?.temperature_2m, code: raw.current?.weather_code,
+      high: raw.daily?.temperature_2m_max?.[0], low: raw.daily?.temperature_2m_min?.[0],
+      precipitation: raw.daily?.precipitation_probability_max?.[0],
+    };
+    if (![data.temp, data.high, data.low, data.precipitation].some(Number.isFinite)) throw new Error('Forecast values unavailable');
+    return data;
+  }
+
+  function weatherCondition(code) {
+    if (code === 0) return '晴';
+    if (code === 1) return '大致晴朗';
+    if (code === 2) return '多云';
+    if (code === 3) return '阴';
+    if (code === 45 || code === 48) return '雾';
+    if (code >= 51 && code <= 57) return '毛毛雨';
+    if (code >= 61 && code <= 67) return '雨';
+    if (code >= 71 && code <= 77) return '雪';
+    if (code >= 80 && code <= 82) return '阵雨';
+    if (code === 85 || code === 86) return '阵雪';
+    if (code >= 95 && code <= 99) return '雷暴';
+    return '当前气温';
+  }
+
+  function formatValue(value, unit) { return Number.isFinite(value) ? `${Math.round(value)}${unit}` : '未提供'; }
+
+  function init() {
+    const card = document.getElementById('campus-weather');
+    const dialog = document.getElementById('weather-city');
+    if (!card || !dialog) return;
+    let city;
+    let savedForecast;
+    let liveRequest;
+    let refreshTimer;
+
+    function availableCache() {
+      const data = savedForecast;
+      const now = Date.now();
+      return data && city && data.cityId === city.id && Number.isFinite(data.fetchedAt)
+        && data.fetchedAt <= now && typeof data.zone === 'string' && typeof data.day === 'string'
+        && data.day === localDay(now, data.zone) ? data : null;
+    }
+
+    function render(data, status) {
+      const focus = card.contains(document.activeElement) ? document.activeElement.className : '';
+      const title = node('h2', null, '当地天气');
+      title.id = 'weather-title';
+      const changeCity = button('weather-city-trigger', city ? city.name : '选择城市', openSearch);
+      if (city) changeCity.setAttribute('aria-label', `当前城市 ${city.name}，更换城市`);
+      const heading = node('div', 'weather-heading');
+      heading.append(title, changeCity);
+
+      const content = node('div', 'weather-content');
+      if (data) {
+        const summary = node('div', 'weather-summary');
+        summary.append(node('strong', 'weather-temp', formatValue(data.temp, '°')), node('span', 'weather-condition', weatherCondition(data.code)));
+        const metrics = node('dl', 'weather-metrics');
+        for (const [label, value] of [
+          ['最高', formatValue(data.high, '°')],
+          ['最低', formatValue(data.low, '°')],
+          ['降水概率', formatValue(data.precipitation, '%')],
+        ]) {
+          const metric = node('div');
+          metric.append(node('dt', null, label), node('dd', null, value));
+          metrics.append(metric);
+        }
+        content.append(summary, metrics);
+      }
+
+      const stateText = node('p', 'weather-status', status);
+      stateText.setAttribute('role', 'status');
+      stateText.hidden = !status;
+      const footer = node('footer', 'weather-footer');
+      const source = node('a', 'weather-source', 'Open-Meteo');
+      source.href = 'https://open-meteo.com/';
+      source.target = '_blank';
+      source.rel = 'noopener noreferrer';
+      footer.append(source);
+      if (city) footer.append(button('weather-retry', data ? '刷新' : '重试', () => { void loadWeather(true); }));
+      card.replaceChildren(heading, content, stateText, footer);
+      if (focus === 'weather-city-trigger') changeCity.focus({ preventScroll: true });
+      else if (focus === 'weather-retry') footer.querySelector('.weather-retry')?.focus({ preventScroll: true });
+    }
+
+    function scheduleRefresh(wait) {
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => {
+        if (!document.hidden) void loadWeather();
+      }, wait);
+    }
+
+    async function loadWeather(force = false) {
+      if (!city || liveRequest) return;
+      const now = Date.now();
+      const cached = availableCache();
+      const cacheStatus = cached ? `当地时间 ${localTime(cached.fetchedAt, cached.zone)} 更新` : '';
+      if (!force && cached && now - cached.fetchedAt < refreshMs) {
+        render(cached, cacheStatus);
+        scheduleRefresh(refreshMs - (now - cached.fetchedAt));
+        return;
+      }
+
+      const selectedCity = city;
+      const controller = new AbortController();
+      liveRequest = controller;
+      render(cached, cached ? `${cacheStatus}，正在刷新…` : '正在查询今日天气…');
+      const refreshButton = card.querySelector('.weather-retry');
+      if (refreshButton) refreshButton.disabled = true;
+      try {
+        const raw = await request(forecastUrl, {
+          latitude: selectedCity.latitude,
+          longitude: selectedCity.longitude,
+          current: 'temperature_2m,weather_code',
+          daily: 'temperature_2m_max,temperature_2m_min,precipitation_probability_max',
+          timezone: 'auto',
+          forecast_days: 1,
+        }, controller);
+        if (liveRequest !== controller) return;
+        savedForecast = parseForecast(raw, selectedCity, Date.now());
+        render(savedForecast, `当地时间 ${localTime(savedForecast.fetchedAt, savedForecast.zone)} 更新`);
+      } catch {
+        if (liveRequest !== controller) return;
+        const backup = availableCache();
+        const message = backup ? `暂时无法更新 · 当地时间 ${localTime(backup.fetchedAt, backup.zone)} 的缓存` : '天气暂时无法加载。';
+        render(backup, message);
+      } finally {
+        if (liveRequest === controller) {
+          liveRequest = null;
+          scheduleRefresh(refreshMs);
+        }
+      }
+    }
+
+    function chooseCity(nextCity) {
+      liveRequest?.abort();
+      liveRequest = null;
+      city = nextCity;
+      void loadWeather();
+    }
+
+    function openSearch() {
+      if (dialog.open) return;
+      const trigger = document.activeElement;
+      const lifecycle = new AbortController();
+      const options = { signal: lifecycle.signal };
+      let searchRequest;
+      let backdropPressed = false;
+
+      dialog.classList.add('date-picker', 'weather-city-dialog');
+      dialog.setAttribute('aria-labelledby', 'weather-city-title');
+      dialog.innerHTML = `
+        <div class="date-picker__body">
+          <header class="date-picker__heading">
+            <div><h2 id="weather-city-title">选择城市</h2><p>用城市名称查询当地天气。</p></div>
+            <button type="button" class="date-picker__icon" data-dismiss aria-label="关闭城市选择">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+          </header>
+          <form class="weather-search" role="search">
+            <label for="weather-city-query">城市名称</label>
+            <div class="weather-search-actions"><input id="weather-city-query" type="search" enterkeyhint="search" autocomplete="off" placeholder="例如：杭州" maxlength="80" required><button type="submit">搜索</button></div>
+          </form>
+          <p class="weather-search-status" role="status"></p>
+          <ul class="weather-results" aria-label="搜索结果"></ul>
+        </div>`;
+      const form = dialog.querySelector('form');
+      const input = dialog.querySelector('input');
+      const status = dialog.querySelector('.weather-search-status');
+      const results = dialog.querySelector('.weather-results');
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        searchRequest?.abort();
+        searchRequest = null;
+        results.replaceChildren();
+        const name = input.value.trim();
+        if (name.length < 2) {
+          status.textContent = '请输入至少两个字的城市名称。';
+          return;
+        }
+        status.textContent = '正在搜索…';
+        const controller = new AbortController();
+        searchRequest = controller;
+        try {
+          const data = await request(searchUrl, { name, language: 'zh', count: 8 }, controller);
+          if (searchRequest !== controller || !dialog.open) return;
+          const choices = (Array.isArray(data.results) ? data.results : []).map(asCity).filter(Boolean);
+          status.textContent = choices.length ? '请选择匹配城市。' : '没有找到匹配的城市，可试试拼音。';
+          for (const match of choices) {
+            const result = node('li');
+            const pick = button('', undefined, () => { dialog.close(); chooseCity(match); });
+            pick.append(node('strong', null, match.name));
+            if (match.region) pick.append(node('span', null, match.region));
+            result.append(pick);
+            results.append(result);
+          }
+        } catch {
+          if (searchRequest === controller && dialog.open) status.textContent = '城市搜索暂时失败，请重试。';
+        }
+      }, options);
+
+      dialog.querySelector('[data-dismiss]').addEventListener('click', () => dialog.close(), options);
+      dialog.addEventListener('pointerdown', (event) => { backdropPressed = event.target === dialog; }, options);
+      dialog.addEventListener('click', (event) => {
+        if (backdropPressed && event.target === dialog) dialog.close();
+        backdropPressed = false;
+      }, options);
+      dialog.addEventListener('close', () => {
+        searchRequest?.abort();
+        lifecycle.abort();
+        if (!dialog.open) {
+          const next = trigger?.isConnected ? trigger : card.querySelector('.weather-city-trigger');
+          next?.focus({ preventScroll: true });
+        }
+      }, { once: true, ...options });
+      dialog.showModal();
+      input.focus({ preventScroll: true });
+    }
+
+    if (city) void loadWeather();
+    else render(null, '选择城市后查看天气。');
+
+    document.addEventListener('visibilitychange', () => {
+      if (city && !document.hidden) void loadWeather();
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();
+
+;
+(function () {
+  'use strict';
+
+  const offlineQuotes = [
+    '读不进去时，先把这一段读完，再决定要不要继续。',
+    '今天卡住的那道题，值得给明天留一个书签。',
+    '看懂一个为什么，比匆忙翻完三页更踏实。',
+    '课间去喝口水，也给刚学会的东西一点时间。',
+    '先写下你知道的第一步，第二步可以慢慢想。',
+    '留几分钟整理书包，也给明早的自己省一点着急。',
+  ];
+
+  async function fetchQuote(config, previous) {
+    if (!config) return null;
+    const url = new URL(config, window.location.href);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+    url.pathname = `${url.pathname.replace(/\/+$/u, '')}/api/quote`;
+    url.search = '';
+    url.hash = '';
+    if (previous) url.searchParams.set('previous', previous);
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2800);
+    try {
+      const response = await fetch(url, {
+        cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: controller.signal,
+      });
+      if (!response.ok) return null;
+      const payload = await response.json();
+      const quote = typeof payload?.quote === 'string' ? payload.quote.trim() : '';
+      return quote && quote !== previous && quote.length <= 120 ? quote : null;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  function nextOfflineQuote(previous) {
+    const candidates = offlineQuotes.filter((quote) => quote !== previous);
+    return candidates[Math.floor(Math.random() * candidates.length)];
+  }
+
+  function init() {
+    const section = document.querySelector('#student-quote');
+    if (!section) return;
+    const config = document.querySelector('meta[name="student-sync"]')?.content.trim();
+
+    section.classList.add('quote-card');
+    section.setAttribute('aria-labelledby', 'student-quote-title');
+    section.innerHTML = `
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <header class="quote-header"><h2 id="student-quote-title">今日鸡汤</h2></header>
+      <div class="quote-body" aria-live="polite" aria-atomic="true" aria-busy="true"><p class="quote-status">正在取一句…</p></div>
+      <button type="button" class="quote-refresh" aria-disabled="true">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8a8 8 0 0 0-13.5-2.9L4 8m0-4v4h4m-4 8a8 8 0 0 0 13.5 2.9L20 16m0 4v-4h-4"/></svg>
+        <span>换一句</span>
+      </button>`;
+
+    const body = section.querySelector('.quote-body');
+    const refresh = section.querySelector('.quote-refresh');
+    const quoteText = document.createElement('blockquote');
+    quoteText.className = 'quote-text';
+    let previous = '';
+    let loading = false;
+
+    async function reload() {
+      if (loading) return;
+      loading = true;
+      refresh.setAttribute('aria-disabled', 'true');
+      body.setAttribute('aria-busy', 'true');
+
+      const received = await fetchQuote(config, previous).catch(() => null);
+      previous = received ?? nextOfflineQuote(previous);
+      quoteText.textContent = previous;
+      if (quoteText.parentElement !== body) body.replaceChildren(quoteText);
+
+      body.setAttribute('aria-busy', 'false');
+      refresh.removeAttribute('aria-disabled');
+      loading = false;
+    }
+
+    refresh.addEventListener('click', reload);
+    void reload();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();
+
+;
+(() => {
   'use strict';
 
   const weekDays = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
-  const { firstMonday, periods, courses: seed } = window.STUDENT_SEED;
-  const key = 'gaoxinyue-student-schedule-v1';
+  const { firstMonday, periods } = window.STUDENT_SEED;
+  const sync = window.StudentSync;
   const colors = ['blue', 'rose', 'gold', 'coral', 'mint', 'lilac'];
   const sections = [
     ['上午', 1, 6],
@@ -902,7 +1681,6 @@ window.STUDENT_SEED = {
     list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
     grid: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9m6-9v9"/>',
     pin: '<path d="M19 10c0 5-7 9-7 9s-7-4-7-9a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/>',
-    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
   };
 
   const { todayKey: today, offsetDate: dayBy, validDateKey: validDate, weekdayIndex: weekday } = window.StudentCalendar;
@@ -921,21 +1699,16 @@ window.STUDENT_SEED = {
     && Number.isInteger(c.start) && Number.isInteger(c.end) && c.start >= 1 && c.start <= c.end
     && c.end <= periods.length && colors.includes(c.color);
 
-  function readCourses() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(key));
-      if (Array.isArray(saved) && saved.every(validCourse)) return saved;
-    } catch { /* Keep the original timetable available. */ }
-    return seed;
-  }
-
   const params = new URLSearchParams(location.search);
   let selected = validDate(params.get('date')) ? params.get('date') : today();
   let view = params.get('view') === 'week' ? 'week' : 'day';
-  let courses = readCourses();
+  let cloud = { status: 'loading', courses: null, revision: null };
+  let courses = [];
   const dates = document.querySelector('#week-strip');
   const lessons = document.querySelector('#lessons');
   const status = document.querySelector('#status');
+  const syncStatus = document.querySelector('#sync-status');
+  const addButton = document.querySelector('[data-action="add"]');
   const viewButtons = [...document.querySelectorAll('[data-view]')];
 
   function element(tag, className, text) {
@@ -965,22 +1738,25 @@ window.STUDENT_SEED = {
   }
 
   function edit({course, day = weekday(selected)} = {}) {
+    if (!cloud.courses) return;
+    const revision = cloud.revision;
+    const original = courses;
     const used = sorted(day);
     const available = periods.findIndex((_, index) => !used.some((c) => c.start <= index + 1 && c.end >= index + 1));
     window.StudentEditor.open({
       course, day, start: available >= 0 ? available + 1 : 1,
-      onSave(next) {
+      async onSave(next) {
         if (!validCourse(next)) throw new Error('请填写课程名称和有效节次。');
-        const overlap = courses.find((c) => c.id !== next.id && c.day === next.day && c.start <= next.end && c.end >= next.start);
+        const overlap = original.find((c) => c.id !== next.id && c.day === next.day && c.start <= next.end && c.end >= next.start);
         if (overlap) throw new Error(`所选节次与「${overlap.name}」重叠，请调整。`);
-        saveCourses([...courses.filter((c) => c.id !== next.id), next]);
+        await sync.save([...original.filter((c) => c.id !== next.id), next], revision);
         selected = dayBy(selected, next.day - weekday(selected)) ?? selected;
         render();
         status.textContent = `已保存${next.name}`;
         restoreActionFocus();
       },
-      onDelete(id) {
-        saveCourses(courses.filter((c) => c.id !== id));
+      async onDelete(id) {
+        await sync.save(original.filter((c) => c.id !== id), revision);
         render();
         status.textContent = '课程已删除';
         restoreActionFocus();
@@ -994,17 +1770,12 @@ window.STUDENT_SEED = {
     }, { once: true });
   }
 
-  function saveCourses(next) {
-    try { localStorage.setItem(key, JSON.stringify(next)); }
-    catch { throw new Error('此浏览器无法保存课表，请检查网站存储权限。'); }
-    courses = next;
-  }
-
   function courseCard(course) {
     const row = element('button', 'course-card');
     row.type = 'button';
-    row.dataset.color = course.color;
     row.setAttribute('aria-label', `编辑${course.name}`);
+    row.addEventListener('click', () => edit({course}));
+    row.dataset.color = course.color;
     const period = element('span', 'course-period');
     period.append(element('strong', '', course.start === course.end ? `第${course.start}节` : `第${course.start}–${course.end}节`));
     if (courseTime(course)) period.append(element('small', '', courseTime(course)));
@@ -1016,7 +1787,6 @@ window.STUDENT_SEED = {
       main.append(room);
     }
     row.append(period, main, icon('right'));
-    row.addEventListener('click', () => edit({course}));
     return row;
   }
 
@@ -1059,20 +1829,6 @@ window.STUDENT_SEED = {
     const empty = element('div', 'empty');
     empty.append(icon('calendar'), element('strong', '', selected === today() ? '今天没有排课' : '这天没有排课'));
     lessons.append(empty);
-    for (let offset = 1; offset < 7; offset += 1) {
-      const next = dayBy(selected, offset);
-      if (!next) break;
-      const upcoming = sorted(weekday(next));
-      if (!upcoming.length) continue;
-      const section = element('section', 'course-group upcoming');
-      const head = element('button', 'group-heading upcoming-date', `下一上课日 · ${label(next)}`);
-      head.type = 'button';
-      head.append(icon('right'));
-      head.addEventListener('click', () => selectDate(next));
-      section.append(head, courseCard(upcoming[0]));
-      lessons.append(section);
-      break;
-    }
   }
 
   function renderWeek() {
@@ -1098,10 +1854,26 @@ window.STUDENT_SEED = {
     document.querySelector('[data-action="previous"]').disabled = !dayBy(selected, -7);
     document.querySelector('[data-action="next"]').disabled = !dayBy(selected, 7);
     for (const button of viewButtons) button.setAttribute('aria-pressed', String(button.dataset.view === view));
+    addButton.disabled = !cloud.courses;
     renderDates();
     lessons.replaceChildren();
-    if (view === 'day') renderDay();
-    else renderWeek();
+    syncStatus.hidden = true;
+    if (cloud.courses) {
+      if (view === 'day') renderDay();
+      else renderWeek();
+      if (cloud.status === 'error') {
+        syncStatus.textContent = '暂时无法更新，当前显示上一次读取的课表。';
+        syncStatus.hidden = false;
+      }
+    } else {
+      lessons.append(element('p', 'empty', cloud.status === 'error' ? '课表暂时无法读取' : '正在读取共享课表…'));
+      if (cloud.status === 'error') {
+        const retry = element('button', 'button button-soft sync-retry', '重新连接');
+        retry.type = 'button';
+        retry.addEventListener('click', () => sync.refresh());
+        lessons.append(retry);
+      }
+    }
 
     const url = new URL(location.href);
     if (selected === today()) url.searchParams.delete('date');
@@ -1126,20 +1898,19 @@ window.STUDENT_SEED = {
     window.StudentCalendar.open({date: selected, onPick: selectDate});
   });
   document.querySelector('[data-action="today"]').addEventListener('click', () => selectDate(today()));
-  document.querySelector('[data-action="add"]').addEventListener('click', () => edit());
+  addButton.addEventListener('click', () => edit());
   for (const [action, delta] of [['previous', -7], ['next', 7]]) {
     document.querySelector(`[data-action="${action}"]`).addEventListener('click', () => {
       selected = dayBy(selected, delta) ?? selected;
       render();
     });
   }
-  window.addEventListener('storage', (event) => {
-    if (event.key === key || event.key === null) {
-      courses = readCourses();
-      render();
-    }
+  sync.subscribe((state) => {
+    const needsRender = state.courses !== cloud.courses || state.status !== cloud.status;
+    cloud = state;
+    courses = cloud.courses ?? [];
+    if (needsRender) render();
   });
-
   render();
 })();
 
@@ -1150,7 +1921,9 @@ window.STUDENT_SEED = {
   <header class="topbar">
     <div class="shell topbar-inner">
       <div class="brand"><i data-icon="calendar" aria-hidden="true"></i> 课表</div>
-      <button type="button" class="button button-soft" data-action="calendar"><i data-icon="calendar" aria-hidden="true"></i>日历</button>
+      <div class="topbar-actions">
+        <button type="button" class="button button-soft" data-action="calendar"><i data-icon="calendar" aria-hidden="true"></i>日历</button>
+      </div>
     </div>
   </header>
   <main class="shell main">
@@ -1159,13 +1932,22 @@ window.STUDENT_SEED = {
         <h1 id="student-name">高鑫玥课表</h1>
         <p id="hero-date"><i data-icon="calendar" aria-hidden="true"></i><span></span></p>
       </div>
+      <div class="blossom-cluster" aria-hidden="true">
+        <span class="peach-bloom peach-bloom--one"></span>
+        <span class="peach-bloom peach-bloom--two"></span>
+        <span class="peach-bloom peach-bloom--three"></span>
+        <span class="peach-petal peach-petal--one"></span>
+        <span class="peach-petal peach-petal--two"></span>
+        <span class="hero-meteor"></span>
+        <span class="hero-meteor hero-meteor--second"></span>
+      </div>
     </section>
     <div class="toolbar">
       <div class="view-switch" role="group" aria-label="课表视图">
         <button type="button" data-view="day" aria-pressed="true"><i data-icon="list" aria-hidden="true"></i>日课表</button>
         <button type="button" data-view="week" aria-pressed="false"><i data-icon="grid" aria-hidden="true"></i>周课表</button>
       </div>
-      <button type="button" class="button button-soft add-course" data-action="add"><i data-icon="plus" aria-hidden="true"></i>添加课程</button>
+      <button type="button" class="button button-soft add-course" data-action="add" disabled><i data-icon="plus" aria-hidden="true"></i><span>添加课程</span></button>
     </div>
     <section id="schedule" class="schedule" aria-labelledby="schedule-title">
       <header class="schedule-head">
@@ -1181,12 +1963,15 @@ window.STUDENT_SEED = {
       </header>
       <nav id="week-strip" class="week-strip" aria-label="选择日期"></nav>
       <div id="lessons" class="lessons"></div>
+      <p id="sync-status" class="sync-status" role="status" hidden></p>
     </section>
-    <footer class="footnote"><i data-icon="info" aria-hidden="true"></i><p>已录入截图可见课程，作为每周课表。点课程可编辑，修改保存在当前浏览器。</p></footer>
+    <section id="campus-weather" class="weather-card" aria-labelledby="weather-title"></section>
+    <section id="student-quote" class="quote-card" aria-labelledby="quote-title"></section>
     <p class="sr-only" id="status" role="status"></p>
   </main>
   <dialog id="date-picker" class="date-picker"></dialog>
   <dialog id="course-editor"></dialog>
+  <dialog id="weather-city"></dialog>
   <noscript>请启用 JavaScript 查看课表。</noscript>
 </body>
 </html>
